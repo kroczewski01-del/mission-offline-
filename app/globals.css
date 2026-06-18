@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0b1f3a;
+  --color-navy-light: #163554;
+  --color-sky-soft: #eaf4ff;
+  --color-orange: #ff7133;
+  --color-orange-dark: #e95718;
+  --color-ink: #263548;
+  --color-paper: #f8fafc;
+  --font-sans: "Segoe UI Variable", "Segoe UI", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #f8fafc; scroll-padding-top: 88px; }
+body { margin: 0; color: #263548; background: #fff; font-family: var(--font-sans); text-rendering: optimizeLegibility; }
+body::selection { color: #fff; background: #ff7133; }
+a, button, input, select, textarea, summary { outline-offset: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid rgba(255, 113, 51, .65); }
+
+.container-site { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; color: #e95718; font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.eyebrow::before { width: 1.75rem; height: 2px; content: ""; background: currentColor; }
+.display-title { color: #0b1f3a; font-family: var(--font-display); font-weight: 800; letter-spacing: -.045em; line-height: .98; }
+.card-shadow { box-shadow: 0 18px 55px rgba(11, 31, 58, .09); }
+.hero-grid { background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(to bottom, black, transparent 86%); }
+.field { width: 100%; min-height: 3.25rem; border: 1px solid #cfdae6; border-radius: .85rem; color: #0b1f3a; background: #fff; padding: .8rem .95rem; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.field:hover { border-color: #8ba1b8; }
+.field:focus { border-color: #ff7133; box-shadow: 0 0 0 4px rgba(255, 113, 51, .12); outline: none; }
+.field::placeholder { color: #7c8c9e; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lift { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+  .lift:hover { transform: translateY(-5px); box-shadow: 0 22px 60px rgba(11, 31, 58, .13); }
+}
+@media (min-width: 768px) { .container-site { width: min(100% - 4rem, 76rem); } }
